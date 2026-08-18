@@ -426,7 +426,15 @@ public class WaveView extends View {
             this.heightRatio = heightRatio;
             //得到合理的振幅
             this.amplitudeRatio = adjustAmplitudeRatio(this.heightRatio, this.amplitudeRatio, this.mLastAmplitudeRatio);
-            //invalidate();
+            //重启高度动画,让波浪重新平移到新的高度,修复代码设置高度不生效的问题
+            if (mAnimatorSet != null) {
+                mAnimatorSet.end();
+                mAnimatorSet.cancel();
+                mAnimatorSet = new AnimatorSet();
+                mAnimatorSet.play(getHeightAnimator(this.heightTime));
+                mAnimatorSet.start();
+            }
+            invalidate();
         }
     }
 
